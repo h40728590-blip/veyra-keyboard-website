@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-accent="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veyra Keyboard – AI Keyboard App for Android | 128 Languages, Voice Typing, Translation</title>
+<meta name="description" content="Veyra Keyboard is a premium Android keyboard app for users worldwide: 128 typing languages including English, Urdu, Roman Urdu, Arabic and Hindi, plus voice typing, instant translation, floating bubble and 120 themes. Launching price Rs299 one-time (regular Rs700).">
+<meta name="keywords" content="keyboard app, Android keyboard, multilingual keyboard, 128 languages keyboard, worldwide keyboard app, voice typing keyboard, keyboard with translation, Urdu keyboard, Roman Urdu keyboard, Arabic keyboard, Hindi keyboard, keyboard themes, custom keyboard for Android, Pakistani keyboard app">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://veyra-keyboard.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veyra Keyboard">
+<meta property="og:title" content="Veyra Keyboard – AI Keyboard App for Android | 128 Languages, Voice Typing, Translation">
+<meta property="og:description" content="Veyra Keyboard is a premium Android keyboard app for users worldwide: 128 typing languages including English, Urdu, Roman Urdu, Arabic and Hindi, plus voice typing, instant translation, floating bubble and 120 themes. Launching price Rs299 one-time (regular Rs700).">
+<meta property="og:url" content="https://veyra-keyboard.netlify.app/">
+<meta property="og:image" content="https://veyra-keyboard.netlify.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veyra Keyboard – AI Keyboard App for Android | 128 Languages, Voice Typing, Translation">
+<meta name="twitter:description" content="Veyra Keyboard is a premium Android keyboard app for users worldwide: 128 typing languages including English, Urdu, Roman Urdu, Arabic and Hindi, plus voice typing, instant translation, floating bubble and 120 themes. Launching price Rs299 one-time (regular Rs700).">
+<meta name="twitter:image" content="https://veyra-keyboard.netlify.app/assets/og-image.jpg">
+<meta name="theme-color" content="#8b5cf6">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script>
+(function(){try{var m=localStorage.getItem("veyra-mode");
+if(!m)m=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+document.documentElement.dataset.mode=m;
+var a=localStorage.getItem("veyra-accent");if(a!==null)document.documentElement.dataset.accent=a;
+}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"HK Developer","founder":{"@type":"Person","name":"Hassan Kiyani"},
+ "url":"https://veyra-keyboard.netlify.app/","logo":"https://veyra-keyboard.netlify.app/assets/logo.png",
+ "address":{"@type":"PostalAddress","addressCountry":"PK"}},
+{"@type":"SoftwareApplication","name":"Veyra Keyboard","operatingSystem":"Android",
+ "applicationCategory":"UtilitiesApplication",
+ "description":"Premium AI smart keyboard for users worldwide with 128 typing languages including English, Urdu, Roman Urdu, Arabic and Hindi, voice typing, instant translation, floating translate bubble, 120 themes and 2200+ emojis.",
+ "offers":{"@type":"Offer","price":"299","priceCurrency":"PKR","priceValidUntil":"2027-01-28",
+ "availability":"https://schema.org/InStock","url":"https://veyra-keyboard.netlify.app/order.html"},
+ "author":{"@type":"Organization","name":"HK Developer"}},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I buy Veyra Keyboard?","acceptedAnswer":{"@type":"Answer","text":"Pay Rs299 one-time on EasyPaisa +92 313 5781861 (Ali Kiyani), submit the order form with your payment screenshot, and the APK is sent to your email or WhatsApp after verification."}},
+ {"@type":"Question","name":"Is Rs299 a monthly price?","acceptedAnswer":{"@type":"Answer","text":"No. Rs299 is a one-time launching price until 28 January 2027. After the deal the price becomes Rs700."}},
+ {"@type":"Question","name":"Does Veyra Keyboard collect what I type?","acceptedAnswer":{"@type":"Answer","text":"No. Everything you type stays on your phone. Keystrokes are never recorded, collected or shared."}},
+ {"@type":"Question","name":"Which languages are included?","acceptedAnswer":{"@type":"Answer","text":"128 typing languages for everyone, everywhere — English, Urdu, Roman Urdu, Arabic, Hindi, Pashto, Persian and 120+ more."}}]}
+]}
+</script>
+<script type="importmap">
+{"imports":{"three":"./assets/vendor/three.module.min.js",
+"three/addons/geometries/RoundedBoxGeometry.js":"./assets/vendor/RoundedBoxGeometry.js"}}
+</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<header class="site">
+<div class="dealbar"><span>🔥 Launching Deal — <s>Rs700</s> <strong>Rs299</strong> one-time only!</span>
+<span>Offer ends in <span class="cd" data-countdown>…</span></span></div>
+<nav class="main" aria-label="Main navigation"><div class="wrap nav-in">
+<a class="brand" href="index.html"><img src="assets/logo.webp" alt="Veyra Keyboard logo" width="52" height="38">
+<span>Veyra<span class="tag">Premium AI Keyboard</span></span></a>
+<div class="nav-links"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="video.html">Video</a><a href="themes.html">Themes</a><a href="order.html">Order</a><a href="contact.html">Contact</a></div>
+<div class="nav-tools" style="position:relative">
+<button class="icon-btn" type="button" data-accent-toggle aria-label="Choose accent colour"><span class="accent-dot"></span></button>
+<button class="icon-btn" type="button" data-mode-toggle aria-label="Switch to light mode"><span class="mode-ico">☀</span></button>
+<button class="icon-btn burger" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="accent-panel" role="dialog" aria-label="Accent colour themes">
+<h3>Accent Colour</h3><div class="accent-grid"></div><p class="accent-name"></p></div>
+</div></div>
+<div class="mobile-menu"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="video.html">Video</a><a href="themes.html">Themes</a><a href="order.html">Order</a><a href="contact.html">Contact</a></div>
+</nav></header>
+<main id="main">
+
+<section class="hero"><div class="wrap hero-grid">
+<div data-parallax="-26">
+<span class="eyebrow">🇵🇰 Made in Pakistan · for the world · by HK Developer</span>
+<h1>The Best <span class="grad">128-Language</span> AI Keyboard App for Android</h1>
+<p class="lead">Veyra Keyboard is a premium keyboard for people everywhere: type in 128 languages —
+English, Urdu, Roman Urdu, Arabic, Hindi and 120+ more — speak instead of typing, translate instantly,
+and make it yours with 120 keyboard themes.</p>
+<div class="price-row"><span class="price-old">Rs700</span><span class="price-new grad">Rs299</span>
+<span class="badge-sale">Launching Sale</span><span class="price-note">one-time · no monthly charges<br>Deal ends 28 January 2027</span></div>
+<div class="hero-cta"><a class="btn btn-primary" href="order.html">Buy Now — Rs299 →</a>
+<a class="btn btn-ghost" href="features.html">Explore Features</a></div>
+<div class="hero-proof">
+<div class="proof"><b data-count="128">0</b><span>Typing languages</span></div>
+<div class="proof"><b data-count="120">0</b><span>Keyboard themes</span></div>
+<div class="proof"><b data-count="2200" data-suffix="+">0</b><span>Emojis &amp; stickers</span></div>
+<div class="proof"><b>Rs299</b><span>One-time, forever</span></div>
+</div></div>
+<div class="stage" aria-label="3D presentation of Veyra Keyboard on a smartphone">
+<canvas id="three-canvas"></canvas>
+<div class="stage-fallback"><div class="phone-css">
+<img src="assets/02-keyboard-english.webp?v=4" alt="Veyra Keyboard English voice typing keyboard with AI translation on Android" width="540" height="1200"></div></div>
+<div class="chip-float chip-a">🎙️ Voice Typing<small>Speak, Veyra writes</small></div>
+<div class="chip-float chip-b">🔁 Instant Translation<small>Convert text in any chat</small></div>
+<div class="chip-float chip-c">🎨 120 Themes<small>Your photo as background</small></div>
+</div></div>
+<p class="scroll-hint">Scroll to explore</p>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee-track">
+<span>128 Languages <i>✦</i> Voice Typing <i>✦</i> Instant Translation <i>✦</i> Floating Bubble <i>✦</i> 120 Themes <i>✦</i> For Everyone, Everywhere <i>✦</i> 2,200+ Emojis <i>✦</i> Zero Data Collection <i>✦</i></span>
+<span>128 Languages <i>✦</i> Voice Typing <i>✦</i> Instant Translation <i>✦</i> Floating Bubble <i>✦</i> 120 Themes <i>✦</i> For Everyone, Everywhere <i>✦</i> 2,200+ Emojis <i>✦</i> Zero Data Collection <i>✦</i></span>
+</div></div></div>
+
+<section><div class="wrap center">
+<span class="eyebrow">Try it right here</span>
+<h2>Feel the keyboard <span class="grad">before you buy</span></h2>
+<p class="lead">Tap the keys, switch between English, Urdu and Roman Urdu, and watch suggestions appear —
+just like inside the real app. Suggestions never force-change your words.</p>
+<div class="demo-shell" data-reveal>
+<div class="demo-top"><span class="demo-dot" style="background:#e5484d"></span>
+<span class="demo-dot" style="background:#f5b301"></span><span class="demo-dot" style="background:#22c55e"></span>
+<span class="demo-title">Veyra Keyboard — Live Demo</span>
+<div class="demo-lang" role="group" aria-label="Demo language">
+<button type="button" data-demo-lang="en" aria-pressed="true">English</button>
+<button type="button" data-demo-lang="ur" aria-pressed="false">اردو</button>
+<button type="button" data-demo-lang="roman" aria-pressed="false">Roman</button></div></div>
+<div class="demo-screen"><span class="demo-bubble" aria-live="polite"></span></div>
+<div class="demo-suggest" aria-label="Word suggestions"></div>
+<div class="demo-keys"></div></div>
+<p class="demo-note">This is a small taste. The full app adds voice typing, translation, themes and 128 languages.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="center"><span class="eyebrow">Why Veyra</span>
+<h2>More than a <span class="grad">normal keyboard</span></h2>
+<p class="lead">Made in Pakistan for typists everywhere: 128 languages including English, Urdu script,
+Roman Urdu, Arabic and Hindi — with voice typing, translation and themes no ordinary keyboard gives you together.</p></div>
+<div class="grid grid-3" style="margin-top:2.6rem"><article class="card" data-reveal><div class="icon" aria-hidden="true">🌐</div>
+<h3>128 Typing Languages</h3><p>English, Urdu, Roman Urdu, Arabic, Hindi, Pashto, Persian and 120+ more — one keyboard for every language you speak, switch in one tap from the globe key.</p></article><article class="card" data-reveal><div class="icon" aria-hidden="true">🎙️</div>
+<h3>Voice Typing</h3><p>Tap the mic and speak. Your words write straight into your chat and the mic keeps listening until you tap again.</p></article><article class="card" data-reveal><div class="icon" aria-hidden="true">🔁</div>
+<h3>Instant Translation</h3><p>Convert text between languages — Roman Urdu to English, Urdu to English and more — right inside the app you are typing in. No copy-paste.</p></article><article class="card" data-reveal><div class="icon" aria-hidden="true">🫧</div>
+<h3>Floating Bubble</h3><p>Hold the bubble on any screen and translate only the line or box you select — inside WhatsApp, Facebook or any app.</p></article><article class="card" data-reveal><div class="icon" aria-hidden="true">🎨</div>
+<h3>120 Themes</h3><p>Shiny premium keyboard themes, or set your own photo as the keyboard background. A truly custom keyboard.</p></article><article class="card" data-reveal><div class="icon" aria-hidden="true">😀</div>
+<h3>2,200+ Emojis</h3><p>A full emoji keyboard with search, favourites and skin tones, plus fun stickers for every chat.</p></article></div>
+<div class="center" style="margin-top:2.2rem"><a class="btn btn-ghost" href="features.html">See All Features →</a></div>
+</div></section>
+
+<section><div class="wrap split">
+<div data-reveal><span class="eyebrow">128 Languages · One Keyboard</span>
+<h2>One keyboard for <span class="grad">every conversation</span></h2>
+<p class="lead">Type in your own language — English, proper Urdu script, Roman Urdu the way you chat
+every day, Arabic, Hindi or 120+ more — and switch with one tap on the globe key. Your words stay exactly
+as you typed them until you choose a suggestion.</p>
+<ul class="checklist">
+<li><span><b>128 languages</b> with real layouts, including right-to-left Urdu, Arabic, Pashto and Persian.</span></li>
+<li><span><b>Your language understood properly</b> — for example Roman Urdu “kya haal hai” becomes “How are you?”, not a word-for-word mess.</span></li>
+<li><span><b>Soft, raised keys</b> that feel fast and comfortable, never cramped, never heavy.</span></li>
+</ul>
+<div class="hero-cta"><a class="btn btn-primary" href="order.html">Get Veyra — Rs299</a></div></div>
+<div data-reveal><div class="shot"><img src="assets/03-keyboard-urdu.webp?v=4" loading="lazy" width="540" height="1200"
+alt="Veyra Keyboard Urdu layout — one of 128 typing languages in the multilingual keyboard app"></div></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="trust-band" data-reveal>
+<span class="eyebrow">Privacy first</span>
+<h2>Your typing stays yours. <span class="grad">We keep nothing.</span></h2>
+<p class="lead" style="margin-inline:auto">A keyboard sees everything you type, so here is our promise in clear
+words, from HK Developer (founder Hassan Kiyani, Pakistan):</p>
+<div class="grid grid-4" style="margin-top:2.4rem;text-align:left">
+<article class="card"><div class="icon">🔒</div><h3>No Keystroke Collection</h3>
+<p>Everything you type stays on your phone. We do not record, collect, sell or share your keystrokes. Ever.</p></article>
+<article class="card"><div class="icon">🔁</div><h3>Translation Only When You Ask</h3>
+<p>Only the exact text you choose to convert is sent for translation, using your own API key if you save one.</p></article>
+<article class="card"><div class="icon">🎙️</div><h3>Mic Only on Your Tap</h3>
+<p>The microphone works only when you tap it for voice typing. The app never listens in the background.</p></article>
+<article class="card"><div class="icon">🚫</div><h3>No Account, Ads or Tracking</h3>
+<p>No sign-up, no ads, no analytics. Password fields disable suggestions automatically.</p></article>
+</div>
+<p style="margin-top:1.8rem"><a href="privacy-policy.html" style="color:var(--accent);font-weight:700">Read the full Privacy Policy →</a></p>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="center"><span class="eyebrow">How it works</span>
+<h2>From payment to typing in <span class="grad">three steps</span></h2></div>
+<div class="grid grid-3" style="margin-top:2.6rem">
+<article class="card" data-reveal><div class="step-num">01</div><h3>Pay Rs299</h3>
+<p>Send the one-time launching price to our EasyPaisa account and take a screenshot of the successful payment.</p></article>
+<article class="card" data-reveal><div class="step-num">02</div><h3>Submit the Order Form</h3>
+<p>Fill in your details, attach the payment screenshot and press Order Now. Your order reaches us instantly.</p></article>
+<article class="card" data-reveal><div class="step-num">03</div><h3>Get Your APK</h3>
+<p>After payment verification, the Veyra Keyboard APK file is sent to your email or WhatsApp. Install and enjoy.</p></article>
+</div></div></section>
+
+<section><div class="wrap split">
+<div data-reveal><div class="shot"><img src="assets/01-home.webp?v=4" loading="lazy" width="540" height="1200"
+alt="Veyra Keyboard AI keyboard app home screen with easy setup"></div></div>
+<div data-reveal><span class="eyebrow">Why choose Veyra</span>
+<h2>Simple, beautiful, <span class="grad">fast</span></h2>
+<p class="lead">Small easy settings, a friendly step-by-step setup wizard, and smooth typing that never feels
+heavy — even on normal phones.</p>
+<ul class="checklist">
+<li><span><b>Easy setup wizard</b> — enable, select, pick a theme. Done in about a minute.</span></li>
+<li><span><b>Typing sounds &amp; song keys</b> — soft sounds with volume control, even your favourite song through the keys.</span></li>
+<li><span><b>One-time price</b> — pay Rs299 once during the launching deal and use it forever.</span></li>
+<li><span><b>Real human support</b> — message us on WhatsApp and talk to the developer's own team.</span></li>
+</ul>
+<div class="hero-cta"><a class="btn btn-ghost" href="video.html">▶ Watch the Video</a>
+<a class="btn btn-primary" href="order.html">Order Now</a></div></div>
+</div></section>
+
+<section><div class="wrap center">
+<span class="eyebrow">Questions</span><h2>Frequently asked <span class="grad">questions</span></h2>
+<div class="faq">
+<details><summary>How do I buy Veyra Keyboard?</summary>
+<p>Pay Rs299 one-time on EasyPaisa +92 313 5781861 (Ali Kiyani), fill the order form with your payment
+screenshot, and press Order Now. After verification, the APK file is sent to your email or WhatsApp.</p></details>
+<details><summary>Is Rs299 monthly?</summary>
+<p>No. It is a one-time launching price for one month. When the deal ends on 28 January 2027, the price becomes Rs700.</p></details>
+<details><summary>Does the keyboard collect what I type?</summary>
+<p>No. Everything you type stays on your phone. Keystrokes are never recorded, collected or shared.
+Read the full <a href="privacy-policy.html" style="color:var(--accent);font-weight:700">Privacy Policy</a>.</p></details>
+<details><summary>Which languages are included?</summary>
+<p>128 typing languages for everyone, everywhere — English, Urdu, Roman Urdu, Arabic, Hindi, Pashto,
+Persian and 120+ more, switchable from the globe key.</p></details>
+<details><summary>How does translation work?</summary>
+<p>Only the text you choose to convert is translated. For AI translation you can add your own free API key
+inside the app settings; the app guides you step by step.</p></details>
+<details><summary>What if the APK does not install on my phone?</summary>
+<p>Message us on WhatsApp +92 370 0370480 and we will help you. If we cannot make it work on your Android
+phone, see our <a href="refund-policy.html" style="color:var(--accent);font-weight:700">Refund Policy</a>.</p></details>
+</div></div></section>
+<section><div class="wrap"><div class="cta-final" data-reveal>
+<h2>Ready to type beautifully?</h2>
+<p>Join the launching deal today. Pay once, use forever — no monthly charges, no ads, no tracking.</p>
+<div class="price-row" style="justify-content:center;color:#fff">
+<span class="price-old">Rs700</span><span class="price-new">Rs299</span>
+<span class="badge-sale">Launching Sale</span></div>
+<p style="margin-bottom:1.6rem">Offer ends in <strong data-countdown>…</strong> · 28 January 2027</p>
+<a class="btn" href="order.html">Order Now — Rs299 →</a>
+</div></div></section></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="brand" href="index.html"><img src="assets/logo.webp" alt="Veyra Keyboard logo" width="52" height="38" loading="lazy">
+<span>Veyra<span class="tag">Premium AI Keyboard</span></span></a>
+<p>The premium Android keyboard with 128 languages, voice typing, instant translation and 120 themes. Made in Pakistan by HK Developer, for users worldwide.</p>
+</div>
+<div><h3>Explore</h3>
+<a href="features.html">Features</a><a href="video.html">Watch Video</a><a href="themes.html">120 Themes</a><a href="order.html">Order Now</a></div>
+<div><h3>Support</h3>
+<a href="contact.html">Contact Us</a><a href="https://wa.me/923700370480?text=Assalamu%20Alaikum!%20I%20want%20to%20order%20Veyra%20Keyboard%20for%20Rs299." target="_blank" rel="noopener">WhatsApp Chat</a><a href="refund-policy.html">Refund Policy</a></div>
+<div><h3>Legal</h3>
+<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund-policy.html">Refund Policy</a></div>
+</div>
+<div class="foot-bottom"><span>© 2026 HK Developer · Founder Hassan Kiyani · Pakistan</span>
+<span>Your typing stays yours. We keep nothing.</span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/923700370480?text=Assalamu%20Alaikum!%20I%20want%20to%20order%20Veyra%20Keyboard%20for%20Rs299." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.8-1.3-4.3 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.1-8.3 8.1zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.4-1.2-4-2.6-5-4.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.1-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.6 4 4.7 5.3 1.8 1.1 2.5 1.2 3.4 1 1-.2 1.7-.8 2-1.5.2-.5.2-.9.1-1z"/></svg></a>
+<script src="assets/app.js?v=4" defer></script>
+</body>
+</html>

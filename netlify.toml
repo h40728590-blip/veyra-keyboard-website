@@ -1,0 +1,48 @@
+# Veyra Keyboard — Netlify configuration
+# The site is static; Netlify Forms handles order/contact submissions.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Admin/reset pages kabhi cache na hon — purani file chalne se
+# Band/Delete/Reset wale purane button reh jate thay.
+[[headers]]
+  for = "/hk-admin"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+[[headers]]
+  for = "/hk-admin.html"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+[[headers]]
+  for = "/hk-reset"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+[[headers]]
+  for = "/hk-reset.html"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+
+[[headers]]
+  for = "/hk-vault"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+[[headers]]
+  for = "/hk-vault.html"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+
+[functions]
+  directory = "netlify/functions"

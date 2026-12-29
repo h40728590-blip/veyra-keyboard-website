@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Veyra Vault — HK Developer</title>
+<link rel="icon" href="assets/logo.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f2ff;background:#07060e;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 85% -10%,rgba(139,92,246,.30),transparent 60%),radial-gradient(800px 560px at -10% 30%,rgba(212,175,55,.18),transparent 60%),linear-gradient(180deg,#07060e,#0d0b1c 55%,#07060e)}
+.wrap{max-width:860px;margin:auto;padding:26px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin:8px 0 22px}
+header img{width:56px;height:56px;border-radius:16px;border:1px solid rgba(212,175,55,.5)}
+h1{font-size:28px;margin:0}.sub{color:#b9b4d6;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;margin:18px 0}
+.card h2{margin:0 0 6px;font-size:20px}.hint{color:#b9b4d6;font-size:14px;margin:0 0 14px;line-height:1.6}
+input{width:100%;padding:13px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.25)}
+button{border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;cursor:pointer;margin:14px 8px 0 0;color:#fff;background:linear-gradient(120deg,#8b5cf6,#d4af37)}
+button:disabled{opacity:.55}
+.msg{min-height:22px;color:#ffb3b3;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 0;border-top:1px solid rgba(255,255,255,.09)}
+.row:first-of-type{border-top:0}
+.row .t{flex:1;min-width:220px}.row .t b{display:block;font-size:16px}
+.row .t span{color:#b9b4d6;font-size:13px;line-height:1.5}
+.badge{display:inline-block;background:linear-gradient(120deg,#d4af37,#f5d76e);color:#1a1405;font-size:11px;font-weight:900;letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:2px}
+a.dl{display:inline-block;text-decoration:none;color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.55)}
+#gate{max-width:440px;margin:9vh auto 0}
+#vault{display:none}
+.acc{padding:0;overflow:hidden}.acc>button{width:100%;margin:0;padding:20px 22px;background:none;display:flex;justify-content:space-between;align-items:center;font-size:19px;text-align:left}.acc>button .chev{transition:transform .25s;color:#d4af37;font-size:15px}.acc.open>button .chev{transform:rotate(180deg)}.acc .body{display:none;padding:0 22px 14px}.acc.open .body{display:block}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.shots figure{margin:0}.shots img{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.14)}
+.shots figcaption{font-size:12px;color:#b9b4d6;margin-top:6px;text-align:center}
+</style></head><body><div class="wrap">
+<header><img src="assets/logo.webp" alt="Veyra logo"><div>
+<h1>Veyra Vault</h1><div class="sub">HK Developer — Private Backup</div></div></header>
+<div id="gate" class="card">
+<h2>Admin Password</h2>
+<p class="hint">Enter the admin panel password to open the vault.</p>
+<input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+<button id="open">Open Vault</button>
+<p class="msg" id="gmsg"></p>
+</div>
+<div id="vault">
+<div class="card acc"><button type="button" data-acc>APK Versions <span class="chev">▾</span></button><div class="body"><div id="apps"></div></div></div>
+<div class="card acc"><button type="button" data-acc>Project Full Backup <span class="chev">▾</span></button><div class="body"><div id="backup"></div></div></div>
+<div class="card acc"><button type="button" data-acc>Play Store Files <span class="chev">▾</span></button><div class="body"><div id="play"></div></div></div>
+<div class="card acc"><button type="button" data-acc>Videos <span class="chev">▾</span></button><div class="body"><div id="videos"></div></div></div>
+<div class="card acc"><button type="button" data-acc>Screenshots <span class="chev">▾</span></button><div class="body"><div class="shots" id="shots"></div></div></div>
+<div class="card acc"><button type="button" data-acc>Key <span class="chev">▾</span></button><div class="body"><div id="key"></div></div></div>
+</div>
+</div>
+<script>
+var $=function(id){return document.getElementById(id)};
+function row(item){
+  var d=document.createElement("div");d.className="row";
+  var t=document.createElement("div");t.className="t";
+  var b=document.createElement("b");b.textContent=item.title;
+  if(item.latest){var s=document.createElement("span");s.className="badge";s.textContent="LATEST";b.appendChild(s);}
+  t.appendChild(b);
+  var a=document.createElement("a");a.className="dl";a.href="#";a.textContent="Download";
+  a.addEventListener("click",function(e){e.preventDefault();downloadItem(item,a);});
+  d.appendChild(t);d.appendChild(a);return d;
+}
+var VAULT_KEY=null;
+async function decryptFile(href){
+  var r=await fetch(href);if(!r.ok)throw new Error("file");
+  var buf=new Uint8Array(await r.arrayBuffer());
+  var iv=buf.slice(0,12),tag=buf.slice(12,28),data=buf.slice(28);
+  var joined=new Uint8Array(data.length+tag.length);
+  joined.set(data);joined.set(tag,data.length);
+  var keyBytes=new Uint8Array(VAULT_KEY.match(/../g).map(function(h){return parseInt(h,16);}));
+  var key=await crypto.subtle.importKey("raw",keyBytes,{name:"AES-GCM"},false,["decrypt"]);
+  return await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,joined);
+}
+async function downloadItem(item,btn){
+  var old=btn.textContent;btn.textContent="Downloading...";
+  try{
+    var plain;
+    if(item.href.slice(-4)===".enc"){plain=await decryptFile(item.href);}
+    else{var r=await fetch(item.href);plain=await r.arrayBuffer();}
+    var name=item.href.split("/").pop().replace(/\.enc$/,"");
+    var url=URL.createObjectURL(new Blob([plain]));
+    var a=document.createElement("a");a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    btn.textContent=old;
+  }catch(e){btn.textContent="Failed - try again";}
+}
+function fill(id,items){var box=$(id);items.forEach(function(it){box.appendChild(row(it));});}
+async function openVault(){
+  var pw=$("pw").value.trim();
+  if(!pw){$("gmsg").textContent="Password likhein.";return;}
+  $("open").disabled=true;$("gmsg").textContent="";
+  try{
+    var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},20000);
+    var r=await fetch("/.netlify/functions/admin",{method:"POST",
+      headers:{"content-type":"application/json","x-admin-password":pw},
+      body:JSON.stringify({action:"vault"}),signal:ctrl.signal});
+    clearTimeout(to);
+    var data=await r.json().catch(function(){return{};});
+    if(!r.ok||!data.ok){$("gmsg").textContent=data.message||"Password ghalat hai.";$("open").disabled=false;return;}
+    VAULT_KEY=data.vaultKey;var v=data.vault;
+    fill("apps",v.apps);fill("backup",v.backup);fill("play",v.play);fill("videos",v.videos);fill("key",v.key||[]);
+    v.shots.forEach(function(sh){
+      var f=document.createElement("figure");
+      var a=document.createElement("a");a.href="#";
+      var img=document.createElement("img");img.alt=sh.title;img.loading="lazy";
+      decryptFile(sh.href).then(function(buf){
+        var u=URL.createObjectURL(new Blob([buf],{type:"image/png"}));
+        img.src=u;a.href=u;a.target="_blank";a.rel="noopener";
+      }).catch(function(){});
+      var c=document.createElement("figcaption");c.textContent=sh.title;
+      a.appendChild(img);f.appendChild(a);f.appendChild(c);$("shots").appendChild(f);
+    });
+    $("gate").style.display="none";$("vault").style.display="block";
+  }catch(e){$("gmsg").textContent="Server se rabta nahi hua. Dobara try karein.";$("open").disabled=false;}
+}
+document.querySelectorAll("[data-acc]").forEach(function(b){b.addEventListener("click",function(){b.parentElement.classList.toggle("open");});});
+$("open").addEventListener("click",openVault);
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")openVault();});
+</script></body></html>

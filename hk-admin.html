@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<!-- hk-admin v17: band/delete/reset one-click, no confirm popups -->
+<title>Veyra Admin — HK Developer</title>
+<link rel="icon" href="assets/logo.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f2ff;background:#07060e;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 85% -10%,rgba(139,92,246,.30),transparent 60%),radial-gradient(800px 560px at -10% 30%,rgba(212,175,55,.18),transparent 60%),linear-gradient(180deg,#07060e,#0d0b1c 55%,#07060e)}
+.wrap{max-width:980px;margin:auto;padding:26px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin:8px 0 22px}
+header img{width:56px;height:56px;border-radius:16px;border:1px solid rgba(212,175,55,.5);box-shadow:0 10px 30px rgba(139,92,246,.35)}
+h1{font-size:28px;margin:0}.sub{color:#b9b4d6;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;margin:18px 0;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card h2{margin:0 0 6px;font-size:20px}.hint{color:#b9b4d6;font-size:14px;margin:0 0 14px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:700;color:#cfc9ec;margin:12px 0 5px}
+input{width:100%;padding:13px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.25)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;cursor:pointer;margin:14px 8px 0 0;color:#fff;background:linear-gradient(120deg,#8b5cf6,#d4af37);box-shadow:0 12px 28px rgba(139,92,246,.35);transition:.2s}
+button:hover{transform:translateY(-2px)}button:disabled{opacity:.55;transform:none}
+button.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+button.small{padding:8px 15px;font-size:13px;margin:8px 6px 0 0}
+button.danger{background:linear-gradient(120deg,#e5484d,#b91c1c)}
+button.green{background:linear-gradient(120deg,#16a34a,#65a30d)}
+button.dark{background:linear-gradient(120deg,#3f3f46,#18181b);border:1px solid rgba(229,72,77,.6)}
+.msg{min-height:22px;color:#ffb3b3;font-weight:600}.msg.ok{color:#8dffb0}
+.big{font-size:30px;font-weight:900;letter-spacing:1px;color:#ffd700;margin:10px 0 0;word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;text-align:center}
+.stat b{font-size:26px;display:block}.stat span{color:#b9b4d6;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.cust{background:rgba(10,8,28,.55);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px;margin:12px 0}
+.cust .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.code{font-size:19px;font-weight:900;letter-spacing:.5px}
+.badge{font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.b-active{background:rgba(22,163,74,.25);color:#8dffb0}.b-unused{background:rgba(212,175,55,.2);color:#ffd700}.b-disabled{background:rgba(229,72,77,.25);color:#ffb3b3}
+.meta{color:#b9b4d6;font-size:14px;margin-top:7px;line-height:1.7;word-break:break-all}
+.meta a{color:#d8ccff}
+a.btn{display:inline-block;text-decoration:none;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:800;margin:8px 6px 0 0}
+/* password gate */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{width:min(420px,100%);text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(212,175,55,.35);border-radius:28px;padding:38px 30px;backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.gate-card img{width:92px;height:92px;border-radius:24px;border:1px solid rgba(212,175,55,.55);box-shadow:0 16px 44px rgba(139,92,246,.45)}
+.gate-card h1{font-size:26px;margin:18px 0 4px}
+.gate-card .sub{margin-bottom:8px}
+.gate-card input{text-align:center;font-size:18px;margin-top:14px}
+.gate-card button{width:100%;margin:16px 0 0;padding:15px;font-size:16px}
+.gate-card a{color:#d8ccff;font-size:14px}
+#panel{display:none}
+</style></head><body>
+
+<div id="gate"><div class="gate-card">
+<img src="assets/logo.webp" alt="Veyra logo">
+<h1>Veyra Admin Panel</h1>
+<div class="sub">HK Developer</div>
+<input id="gatepw" type="password" placeholder="Admin password" autocomplete="current-password"
+ onkeydown="if(event.key==='Enter')login()">
+<button id="loginbtn" onclick="login()">Panel Kholo</button>
+<p class="msg" id="gatemsg"></p>
+</div></div>
+
+<div id="panel"><div class="wrap">
+<header><img src="assets/logo.webp" alt="Veyra logo">
+<div><h1>Veyra Admin Panel</h1><div class="sub">HK Developer · Activation Codes</div></div></header>
+
+<div class="card">
+<h2>Naya Code Banao</h2>
+<p class="hint">Customer ka naam, email aur WhatsApp number — sab optional hain. Jo chaaho daalo, na daalo to bhi code ban jayega.</p>
+<div class="grid">
+<div><label>Customer ka naam (optional)</label><input id="cust" placeholder="Maslan: Ahmed"></div>
+<div><label>WhatsApp number (optional)</label><input id="wa" placeholder="Maslan: 03001234567"></div>
+<div><label>Email (optional)</label><input id="email" type="email" placeholder="customer@email.com"></div>
+</div>
+<button onclick="gen()">✦ Naya Code Banao</button>
+<button class="ghost" id="listbtn" onclick="toggleList()">Code List</button>
+<p class="msg" id="msg"></p>
+<p class="big" id="newcode"></p>
+<button class="ghost" id="copybtn" style="display:none" onclick="copyCode()">Code Copy Karo</button>
+</div>
+
+<div id="listwrap" style="display:none">
+<div class="stats">
+<div class="stat"><b id="st-total">–</b><span>Total Codes</span></div>
+<div class="stat"><b id="st-active">–</b><span>Active</span></div>
+<div class="stat"><b id="st-unused">–</b><span>Use Nahi Hue</span></div>
+<div class="stat"><b id="st-disabled">–</b><span>Band Kiye</span></div>
+</div>
+
+<div class="card">
+<h2>Saare Customers</h2>
+<p class="hint">Naam ya code likh kar search karein, code neeche aa jayega. Wahan se Band Karo, Dobara Chalao, Reset ya Permanent Delete kar sakte hain.</p>
+<input id="search" placeholder="Naam, code, email ya number likhein..." oninput="render()">
+<p class="msg" id="listmsg"></p>
+<div id="tbl" style="margin-top:8px"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Update Bhejo</h2>
+<p class="hint">Naya version aur download link daal kar Publish dabao. Har activated customer ko app ke andar update ka message nazar aayega.</p>
+<div class="grid">
+<div><label>Naya version</label><input id="upver" placeholder="Maslan: 7.15"></div>
+<div><label>Download link</label><input id="uplink" placeholder="https://veyra-keyboard.netlify.app/assets/veyra-keyboard.apk"></div>
+</div>
+<label>Message</label>
+<input id="upmsg" value="This is a new update version, kindly download it.">
+<button onclick="publishUpdate()">Update Publish Karo</button>
+<p class="hint" id="upinfo" style="margin-top:12px"></p>
+<div id="upmails"></div>
+</div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let PW='',CODES=[],UPDATE=null,LISTOPEN=false;
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(action,extra,pw){
+  try{
+    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch('/.netlify/functions/admin',{method:'POST',signal:ctl.signal,
+      headers:{'content-type':'application/json','x-admin-password':pw||PW},
+      body:JSON.stringify(Object.assign({action:action},extra||{}))});
+    clearTimeout(timer);
+    let d={};try{d=await r.json();}catch(e){}
+    d._status=r.status;
+    if(!d.ok&&!d.message)d.message='Server ne jawab nahi diya (status '+r.status+'). Page refresh karke dobara try karein.';
+    return d;
+  }catch(e){
+    return {ok:false,_status:0,message:'Internet/server se rabta nahi hua. Page refresh karke dobara try karein.'};
+  }
+}
+async function login(){
+  const pw=$('gatepw').value;
+  if(!pw){$('gatemsg').textContent='Pehle password likhein.';return;}
+  $('loginbtn').disabled=true;$('gatemsg').textContent='Check ho raha hai...';
+  const d=await api('login',{},pw);
+  $('loginbtn').disabled=false;
+  if(!d.ok){$('gatemsg').textContent=d.message||'Password ghalat hai.';return;}
+  PW=pw;$('gate').style.display='none';$('panel').style.display='block';
+  fetchCodes();
+}
+function say(t,ok){const m=LISTOPEN?$('listmsg'):$('msg');
+  m.textContent=t;m.className='msg '+(ok?'ok':'');}
+async function toggleList(){
+  LISTOPEN=!LISTOPEN;
+  $('listwrap').style.display=LISTOPEN?'block':'none';
+  $('listbtn').textContent=LISTOPEN?'Code List Band Karo':'Code List';
+  if(LISTOPEN){$('tbl').innerHTML='<p class="hint">List load ho rahi hai...</p>';
+    await fetchCodes();render();
+    $('listwrap').scrollIntoView({behavior:'smooth'});}
+}
+async function gen(){
+  const d=await api('generate',{customer:$('cust').value,email:$('email').value,whatsapp:$('wa').value});
+  if(d.ok){$('newcode').textContent=d.code;$('copybtn').style.display='';
+    say('Code ban gaya, customer ko bhej dein.',1);fetchCodes().then(()=>{if(LISTOPEN)render();});}
+  else say(d.message||'Masla ho gaya');
+}
+async function fetchCodes(){
+  const d=await api('list');
+  if(!d.ok){say(d.message||'List nahi aayi');return false;}
+  CODES=d.codes||[];UPDATE=d.update||null;renderUpdate();return true;
+}
+async function list(){ if(await fetchCodes()) render(); }
+// List khuli ho to har 30 second status khud refresh, taake Band ke
+// baad Active se Inactive hota nazar aaye.
+setInterval(()=>{if(LISTOPEN)list();},30000);
+// Asli status: Active = app ne pichle 2 minute mein check kiya aur
+// lock nahi hui. Band karne ke baad jab tak app check karke lock na
+// ho, Active hi show hoga. lockedAt lag jaye to Inactive (app band
+// ho gayi). lastSeen purana ho aur lock ki tasdeeq na ho to bhi
+// Inactive, lekin wajah alag likhi jati hai.
+function liveStatus(c){
+  const seen=c.lastSeen?Date.parse(c.lastSeen):0;
+  const recent=seen&&(Date.now()-seen<2*60000);
+  if(c.lockedAt)return['b-disabled','Inactive — app band ho gayi',false];
+  if(recent)return['b-active',c.disabled?'Active — band ka order gaya, app abhi chal rahi hai':'Active hai',true];
+  if(!c.deviceId&&!seen)return['b-unused','Use nahi hua',false];
+  return['b-disabled','Inactive — last check purana hai',false];
+}
+function statusOf(c){return liveStatus(c);}
+function fmtTime(t){if(!t)return'kabhi nahi';const d=new Date(t);
+  return isNaN(d)?t:d.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+function render(){
+  $('st-total').textContent=CODES.length;
+  $('st-active').textContent=CODES.filter(c=>liveStatus(c)[2]).length;
+  $('st-unused').textContent=CODES.filter(c=>!c.deviceId&&!c.lastSeen&&!c.disabled).length;
+  $('st-disabled').textContent=CODES.filter(c=>c.disabled).length;
+  const q=$('search').value.trim().toLowerCase();
+  const rows=CODES.filter(c=>!q||JSON.stringify(c).toLowerCase().includes(q));
+  if(!rows.length){$('tbl').innerHTML='<p class="hint">'+(CODES.length?'Is naam/code ka koi customer nahi mila.':'Abhi koi code nahi bana. Upar se pehla code banayein.')+'</p>';return;}
+  $('tbl').innerHTML=rows.map(c=>{
+    const st=statusOf(c);
+    let h='<div class="cust"><div class="top"><span class="code">'+esc(c.code)+'</span><span class="badge '+st[0]+'">'+st[1]+'</span></div><div class="meta">';
+    if(c.customer)h+='👤 '+esc(c.customer)+'<br>';
+    if(c.email)h+='✉️ <a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a><br>';
+    if(c.whatsapp)h+='📱 '+esc(c.whatsapp)+'<br>';
+    h+='Banaya: '+esc((c.createdAt||'').slice(0,10));
+    if(c.activatedAt)h+=' · Activate: '+esc(c.activatedAt.slice(0,10));
+    h+='<br>Last check: '+esc(fmtTime(c.lastSeen));
+    if(c.lockedAt)h+=' · App band hui: '+esc(fmtTime(c.lockedAt));
+    h+='</div>';
+    h+='<button class="ghost small" onclick="copyText(\''+c.code+'\')">Copy</button>';
+    if(c.whatsapp){const num=c.whatsapp.replace(/[^0-9]/g,'').replace(/^0/,'92');
+      h+='<a class="btn" target="_blank" href="https://wa.me/'+num+'?text='+encodeURIComponent('Assalamu Alaikum! Aap ka Veyra Keyboard activation code: '+c.code+' Download: https://veyra-keyboard.netlify.app/assets/veyra-keyboard.apk')+'">WhatsApp par Code Bhejo</a>';}
+    h+='<button class="ghost small" onclick="resetCode(\''+c.code+'\',this)">Reset (naya mobile)</button>';
+    if(c.disabled)h+='<button class="green small" onclick="setDis(\''+c.code+'\',false,this)">Dobara Chalao</button>';
+    else h+='<button class="danger small" onclick="setDis(\''+c.code+'\',true,this)">Band Karo</button>';
+    h+='<button class="dark small" onclick="delCode(\''+c.code+'\',this)">Permanent Delete</button>';
+    return h+'</div>';
+  }).join('');
+}
+function applyRecord(rec){
+  if(!rec||!rec.code)return;
+  const i=CODES.findIndex(c=>c.code===rec.code);
+  if(i>=0)CODES[i]=rec;else CODES.unshift(rec);
+  render();
+}
+async function resetCode(code,btn){
+  if(btn)btn.disabled=true;
+  const d=await api('reset',{code:code});
+  if(d.ok){applyRecord(d.record);say(code+' reset ho gaya. Ab ye code naye mobile par chal sakega.',1);list();}
+  else{say(d.message||'Masla ho gaya, dobara try karein.');if(btn)btn.disabled=false;}
+}
+async function setDis(code,dis,btn){
+  if(btn)btn.disabled=true;
+  const d=await api(dis?'disable':'enable',{code:code});
+  if(d.ok){applyRecord(d.record);say(dis?code+' band kar diya. Customer ki app internet milte hi ruk jayegi.':code+' dobara chala diya.',1);list();}
+  else{say(d.message||'Masla ho gaya, dobara try karein.');if(btn)btn.disabled=false;}
+}
+let DELARM='';
+async function delCode(code,btn){
+  // confirm() popup kuch browsers mein block ho jata hai, is liye do-step
+  // button: pehla click "Pakka delete?" banata hai, doosra delete karta hai.
+  if(DELARM!==code){DELARM=code;
+    if(btn){btn.textContent='Pakka Delete? Dobara Dabao';btn.classList.add('danger');}
+    say(code+' delete karne ke liye wahi button dobara dabao.');
+    setTimeout(()=>{if(DELARM===code){DELARM='';render();}},6000);
+    return;}
+  DELARM='';
+  if(btn)btn.disabled=true;
+  const d=await api('delete',{code:code});
+  if(d.ok){CODES=CODES.filter(c=>c.code!==code);render();
+    say(code+' hamesha ke liye delete ho gaya.',1);list();}
+  else{say(d.message||'Masla ho gaya, dobara try karein.');render();}
+}
+async function publishUpdate(){
+  const d=await api('setUpdate',{version:$('upver').value,link:$('uplink').value,message:$('upmsg').value});
+  if(d.ok){UPDATE=d.update;say('Update publish ho gaya! App walon ko message nazar aayega.',1);renderUpdate();}
+  else say(d.message||'Masla ho gaya');
+}
+function renderUpdate(){
+  if(!UPDATE){$('upinfo').textContent='Abhi koi update publish nahi hua.';$('upmails').innerHTML='';return;}
+  $('upver').value=UPDATE.version;$('uplink').value=UPDATE.link;$('upmsg').value=UPDATE.message;
+  $('upinfo').textContent='Live update: version '+UPDATE.version+' ('+(UPDATE.publishedAt||'').slice(0,10)+')';
+  const subject='Veyra Keyboard Update '+UPDATE.version;
+  const body='Assalamu Alaikum!\n\n'+UPDATE.message+'\n\nNaya version '+UPDATE.version+' yahan se download karein:\n'+UPDATE.link+'\n\nAap ka wahi activation code chalega.\n\nShukriya,\nHK Developer';
+  const withMail=CODES.filter(c=>c.email);
+  let h='';
+  if(withMail.length){
+    h+='<a class="btn" href="mailto:?bcc='+withMail.map(c=>encodeURIComponent(c.email)).join(',')+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)+'">✉️ Sab ko Ek Email (BCC)</a>';
+    h+=withMail.map(c=>'<a class="btn" href="mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)+'">✉️ '+esc(c.customer||c.email)+'</a>').join('');
+  } else h='<p class="hint">Kisi customer ki email save nahi hai. App ke andar update message phir bhi sab ko nazar aayega.</p>';
+  const withWa=CODES.filter(c=>c.whatsapp);
+  h+=withWa.map(c=>{const num=c.whatsapp.replace(/[^0-9]/g,'').replace(/^0/,'92');
+    return '<a class="btn" target="_blank" href="https://wa.me/'+num+'?text='+encodeURIComponent('Assalamu Alaikum! '+UPDATE.message+' Naya version '+UPDATE.version+' download karein: '+UPDATE.link)+'">📱 WhatsApp: '+esc(c.customer||c.whatsapp)+'</a>';}).join('');
+  $('upmails').innerHTML=h;
+}
+function copyText(t){navigator.clipboard.writeText(t);say('Copy ho gaya!',1);}
+function copyCode(){copyText($('newcode').textContent);}
+</script></body></html>

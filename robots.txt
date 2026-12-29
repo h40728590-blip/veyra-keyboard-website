@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veyra-keyboard.netlify.app/sitemap.xml
