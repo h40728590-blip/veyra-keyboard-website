@@ -113,12 +113,12 @@ export default async (req) => {
           message: "Vault setup baqi hai: Netlify mein VAULT_KEY set karein." });
       return json(200, { ok: true, vaultKey: process.env.VAULT_KEY, vault: {
         apps: [
-          { title: "Veyra Keyboard v7.27 APK", latest: true,
+          { title: "Veyra Keyboard v7.28 APK", latest: true,
             note: "",
             href: "assets/veyra-keyboard.apk" },
-          { title: "Veyra Keyboard v7.27 AAB",
+          { title: "Veyra Keyboard v7.28 AAB",
             note: "",
-            href: V + "Veyra-Keyboard-v7.27.aab.enc" },
+            href: V + "Veyra-Keyboard-v7.28.aab.enc" },
           { title: "Veyra Keyboard v7.11 APK",
             note: "",
             href: V + "Veyra-Keyboard-v7.11.apk.enc" },
